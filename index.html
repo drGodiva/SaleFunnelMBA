@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang Xử Trí Đột Quỵ Tại Nhà — Học Viện Quản Trị Sinh Học (MBA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #062319;
+      --bg-card: #0b3325;
+      --gold: #D4AF37;
+      --teal: #5EEAD4;
+      --text-main: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, #0d3d2c 0%, var(--bg-dark) 55%, #041811 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    .top-bar { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 24px 0 10px; }
+    .brand-logo { width: 78px; height: 78px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
+    .brand-badge {
+      display: inline-block; border: 1px solid var(--gold); color: var(--gold);
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      padding: 6px 16px; border-radius: 999px; background: rgba(212, 175, 55, 0.08); text-transform: uppercase;
+    }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; padding: 28px 0 48px; }
+    .hero-eyebrow { color: var(--teal); font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+    .hero h1 { font-family: 'Montserrat', sans-serif; color: var(--gold); font-size: clamp(28px, 4.2vw, 42px); line-height: 1.22; margin-bottom: 16px; font-weight: 800; }
+    .hero-desc { font-size: 16px; margin-bottom: 24px; }
+    .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #D4AF37 0%, #f0d26b 50%, #c59b27 100%);
+      color: #062319; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px;
+      padding: 16px 28px; border: none; border-radius: 12px; cursor: pointer; text-decoration: none;
+    }
+    .cta-note { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+    .book-showcase { text-align: center; }
+    .book-showcase img { max-width: 320px; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border-gold); }
+    .section { padding: 36px 0; }
+    .section-title { font-family: 'Montserrat', sans-serif; color: var(--gold); text-align: center; font-size: clamp(22px, 3vw, 28px); margin-bottom: 10px; }
+    .section-sub { text-align: center; color: var(--teal); font-size: 15px; margin-bottom: 28px; }
+    .value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 14px; padding: 22px; }
+    .card h3 { font-family: 'Montserrat', sans-serif; color: var(--teal); font-size: 16px; margin-bottom: 8px; }
+    .founder-card { background: linear-gradient(145deg, #0b3325 0%, #07261b 100%); border: 1px solid var(--border-gold); border-radius: 16px; padding: 28px; text-align: center; }
+    .founder-card h3 { font-family: 'Montserrat', sans-serif; color: var(--gold); font-size: 20px; margin-bottom: 12px; }
+    .founder-card p { max-width: 720px; margin: 0 auto 12px; }
+    footer { border-top: 1px solid var(--border-gold); text-align: center; padding: 26px 20px 36px; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+    footer strong { color: var(--gold); }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 12, 8, 0.82); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.active { display: flex; }
+    .modal-box { background: #0a2e22; border: 1.5px solid var(--gold); border-radius: 18px; max-width: 440px; width: 100%; padding: 28px 24px; position: relative; }
+    .close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; color: var(--text-muted); font-size: 26px; cursor: pointer; }
+    .modal-box h2 { font-family: 'Montserrat', sans-serif; color: var(--gold); font-size: 21px; text-align: center; margin-bottom: 8px; }
+    .modal-sub { text-align: center; font-size: 14px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: var(--teal); font-weight: 600; margin-bottom: 5px; }
+    .form-group input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(94, 234, 212, 0.35); background: #062319; color: #fff; font-size: 15px; outline: none; }
+    .submit-btn { width: 100%; margin-top: 8px; }
+    .thank-you-box { display: none; text-align: center; }
+    .thank-you-box .icon { font-size: 42px; margin-bottom: 10px; }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 16px; }
+      .value-grid { grid-template-columns: 1fr; }
+      .book-showcase { order: -1; }
+      .book-showcase img { max-width: 260px; }
+      .cta-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <img src="mba-logo.png" alt="Logo Học viện Quản trị Sinh học MBA" class="brand-logo" />
+      <span class="brand-badge">Học Viện Quản Trị Sinh Học (MBA) • Quà Tặng Cộng Đồng</span>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Nhận biết sớm &amp; xử trí đúng trong Thời Gian Vàng</div>
+        <h1>Cẩm Nang Xử Trí Đột Quỵ Tại Nhà</h1>
+        <p class="hero-desc">
+          Mỗi phút trôi qua khi có dấu hiệu đột quỵ đều vô cùng quý giá. Mời Anh/Chị/Cô/Chú/Bác nhận miễn phí bản PDF mỏng nhẹ, dễ tra cứu để bảo vệ người đột quỵ và gia đình trong lúc chờ cấp cứu 115.
+        </p>
+        <button class="cta-btn" onclick="openModal()">🎁 NHẬN EBOOK MIỄN PHÍ NGAY</button>
+        <p class="cta-note">Xác nhận email thật trước khi mở link PDF • Gửi tự động vào hộp thư</p>
+      </div>
+      <div class="book-showcase">
+        <img src="bia-ebook-dotquy.png" alt="Bìa Cẩm Nang Xử Trí Đột Quỵ Tại Nhà MBA" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Anh/Chị Sẽ Nhận Được Gì Trong Cẩm Nang Này?</h2>
+      <p class="section-sub">Cô đọng, trực quan để cả gia đình nhớ nhanh khi cần</p>
+      <div class="value-grid">
+        <div class="card"><h3>1. Quy tắc nhận diện sớm F.A.S.T</h3><p>Phát hiện nhanh dấu hiệu qua khuôn mặt, tay chân và giọng nói.</p></div>
+        <div class="card"><h3>2. Việc CẦN làm trong Thời Gian Vàng</h3><p>Gọi 115, ghi nhớ thời điểm khởi phát, giữ tư thế an toàn và theo dõi nhịp thở.</p></div>
+        <div class="card"><h3>3. Sai lầm cần tránh tuyệt đối</h3><p>Không tự ý cho uống thuốc hạ áp/nước chanh, không cạo gió hay chích máu đầu ngón tay.</p></div>
+        <div class="card"><h3>4. Phòng ngừa &amp; chăm sóc tại nhà</h3><p>Kiểm soát huyết áp, đường huyết, giấc ngủ và nhịp sinh hoạt hằng ngày.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="founder-card">
+        <h3>Đồng Hành Chuyên Môn Từ Học Viện MBA</h3>
+        <p>Biên soạn bởi <strong>Ths. Bs. Jonathan Phụng (Người mài rìu)</strong> cùng <strong>Bs. Sophia Thanh Tâm</strong> và đội ngũ Học viện Quản trị Sinh học (MBA).</p>
+        <button class="cta-btn" style="margin-top:10px;" onclick="openModal()">TẢI NGAY BẢN PDF MIỄN PHÍ</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong>Học viện Quản trị Sinh học (MBA)</strong> | 72 Đường số 8, KP 26, P. Hiệp Bình, TP. Hồ Chí Minh | Hotline / Zalo: 0909380181</p>
+    <p style="margin-top:6px;font-size:12px;">Tài liệu mang tính giáo dục cộng đồng, không thay thế hướng dẫn cấp cứu trực tiếp từ nhân viên y tế (115).</p>
+  </footer>
+
+  <div class="modal-overlay" id="leadModal" onclick="handleBackdropClick(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()" aria-label="Đóng">&times;</button>
+      <div id="formView">
+        <h2>Nhận Cẩm Nang Miễn Phí</h2>
+        <p class="modal-sub">Nhập email thật để nhận link xác nhận mở khóa bản PDF.</p>
+        <form id="leadForm">
+          <input type="hidden" name="ten_chien_dich" value="Ebook_Xu_Tri_Dot_Quy_Tai_Nha" />
+          <input type="hidden" name="chi_tiet_yeu_cau" value="Nhận PDF eBook miễn phí qua Landing Page" />
+          <input type="hidden" name="ma_ctv" id="ma_ctv" value="TrucTiep" />
+          <div class="form-group">
+            <label for="ho_ten">Họ và tên *</label>
+            <input type="text" id="ho_ten" name="ho_ten" required />
+          </div>
+          <div class="form-group">
+            <label for="so_dien_thoai">Số điện thoại / Zalo *</label>
+            <input type="tel" id="so_dien_thoai" name="so_dien_thoai" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email nhận link xác nhận *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <button type="submit" class="cta-btn submit-btn" id="submitBtn">GỬI LINK XÁC NHẬN</button>
+          <p id="formError" style="color:#fca5a5;font-size:13px;text-align:center;margin-top:10px;display:none;"></p>
+        </form>
+      </div>
+      <div id="thankYouView" class="thank-you-box">
+        <div class="icon">✉️</div>
+        <h2>Đã Gửi Link Xác Nhận!</h2>
+        <p class="modal-sub">Vui lòng mở hộp thư (kiểm tra thêm <strong>Quảng cáo / Spam</strong>) và bấm nút xác nhận để mở khóa link tải PDF.</p>
+        <a href="https://zalo.me/0909380181" target="_blank" rel="noopener" class="cta-btn submit-btn">👋 Kết bạn Zalo 0909380181</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwV0g-eOZcsk7S_zTKwfdgnTWU0611i7SuquRGFYk6Y2AFMUbLfSNH2-Q-bYlQw66if/exec";
+
+    (function luuRef30Ngay() {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref) {
+        localStorage.setItem("mba_ref", ref);
+        localStorage.setItem("mba_ref_ts", String(Date.now()));
+      }
+      const saved = localStorage.getItem("mba_ref");
+      const ts = Number(localStorage.getItem("mba_ref_ts") || 0);
+      if (saved && (Date.now() - ts) < 30 * 24 * 60 * 60 * 1000) {
+        document.getElementById("ma_ctv").value = saved;
+      }
+    })();
+
+    function openModal() { document.getElementById("leadModal").classList.add("active"); }
+    function closeModal() { document.getElementById("leadModal").classList.remove("active"); }
+    function handleBackdropClick(e) { if (e.target.id === "leadModal") closeModal(); }
+
+    document.getElementById("leadForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const errEl = document.getElementById("formError");
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = "Đang gửi...";
+      errEl.style.display = "none";
+
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: new FormData(this) });
+        document.getElementById("formView").style.display = "none";
+        document.getElementById("thankYouView").style.display = "block";
+      } catch (err) {
+        errEl.textContent = "Kết nối tạm gián đoạn, vui lòng thử lại.";
+        errEl.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "GỬI LINK XÁC NHẬN";
+      }
+    });
+  </script>
+</body>
+</html>
